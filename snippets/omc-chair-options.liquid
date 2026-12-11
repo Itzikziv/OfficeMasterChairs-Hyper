@@ -1,0 +1,274 @@
+{% liquid
+  assign omc_chair_options = false
+  if request.page_type == 'product' and product.category.name == 'Office Chairs' and product.template_suffix != 'parts-product-page'
+    unless product.tags contains 'Arms'
+      assign omc_chair_options = true
+    endunless
+  endif
+%}
+{% if omc_chair_options %}
+<style>
+  #MainContent .main-product-form .hulkapps_option_set { counter-reset: omc-step; max-height: none !important; height: auto !important; overflow: visible !important; }
+  #MainContent .main-product-form .hulkapps_option { margin-block: 0 12px !important; }
+  #MainContent .main-product-form .hulkapps_option:not([data-omc-child]):not([data-omc-advanced]):not(.conditional) { counter-increment: omc-step; }
+  #MainContent .main-product-form .hulkapps_option > .hulkapps_option_name {
+    font-size: 16px !important; font-weight: 650; line-height: 1.3; text-align: start; white-space: normal; overflow-wrap: break-word;
+  }
+  #MainContent .main-product-form .hulkapps_option > .hulkapps_option_name::before { content: counter(omc-step) '. '; }
+  #MainContent .main-product-form .hulkapps_option[data-omc-child] > .hulkapps_option_name { counter-increment: none; padding-inline-start: 23px !important; position: relative; }
+  #MainContent .main-product-form .hulkapps_option[data-omc-child] > .hulkapps_option_name::before { content: ''; position: absolute; inset-inline-start: 2px; inset-block-start: .25em; width: 14px; height: 12px; background: #717a75; clip-path: polygon(0 0, 10% 0, 10% 58%, 72% 58%, 57% 40%, 67% 31%, 100% 66%, 67% 100%, 57% 91%, 72% 72%, 0 72%); }
+  #MainContent .main-product-form .hulkapps_option .hulkapps-required { display: none; }
+  #MainContent .main-product-form .hulkapps_option_name:has(.hulkapps-tooltip) { position: relative; }
+  #MainContent .main-product-form .hulkapps_option_name .hulkapps-tooltip { position: static; }
+  #MainContent .main-product-form .hulkapps_option_name .hulkapps-tooltip-inner { left: 0; right: auto; bottom: 100%; transform: none; width: max-content; max-width: min(100%, 22rem); box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; height: auto; line-height: 1.45; text-align: start; }
+  #MainContent .main-product-form .hulkapps_option_name > .hulkapps_helptext_div { display: block !important; position: static !important; float: none !important; margin: 3px 0 0 !important; width: auto !important; text-align: start; white-space: normal; }
+  #MainContent .main-product-form .hulkapps_option_name .hulkapps_helptext { margin-inline: 0; }
+  #MainContent .main-product-form .dd_render > .hulkapps_option_value select,
+  #MainContent .main-product-form .hulkapps_product_options_ul,
+  #MainContent .main-product-form .hulkapps_product_options_ul > li.init { border-radius: 24px !important; }
+  #MainContent .main-product-form .hulkapps_option_set {
+    --omc-swatch-size: 30px;
+    --omc-swatch-inset: 6px;
+    --omc-value-inset: calc(var(--omc-swatch-inset) + var(--omc-swatch-size) + 6px);
+  }
+  #MainContent .main-product-form .dd_render > .hulkapps_option_value select {
+    min-height: 48px;
+    padding-inline-start: var(--omc-value-inset) !important;
+    text-indent: 0;
+  }
+  #MainContent .main-product-form .ci_render .hulkapps_product_options_ul > :is(li.init, li.dropdown_swatch) {
+    position: relative;
+    padding-inline-start: var(--omc-value-inset) !important;
+  }
+  #MainContent .main-product-form .ci_render .hulkapps_product_options_ul > li > :is(.dropdown_img, .dropdown_color) {
+    position: absolute;
+    inset-inline-start: var(--omc-swatch-inset);
+    inset-block: 0;
+    transform: none;
+    width: var(--omc-swatch-size) !important;
+    height: var(--omc-swatch-size) !important;
+    min-width: var(--omc-swatch-size) !important;
+    box-sizing: border-box;
+    border-radius: 50% !important;
+    margin: auto 0 !important;
+  }
+  #MainContent .main-product-form .ci_render .hulkapps_product_options_ul > li > .dropdown-text { margin-inline-start: 0 !important; }
+  #MainContent .main-product-form .ci_render .dropdown_img img,
+  #MainContent .main-product-form .ci_render .dropdown_color {
+    border-radius: 50% !important;
+  }
+  #MainContent .main-product-form .ci_render .dropdown_img img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    box-sizing: border-box;
+    background: #fff;
+    object-fit: contain;
+    outline: 1px solid rgba(42, 48, 44, .22);
+    outline-offset: -1px;
+  }
+  #MainContent .main-product-form .dd_render > .hulkapps_option_value select:enabled { background-color: white; }
+  #MainContent .main-product-form .hulkapps_option_name > .hulkapps_helptext_div { max-width: 100% !important; padding: 0 !important; text-align: left !important; }
+  #MainContent .main-product-form .hulkapps_option_name .hulkapps_helptext_lib { text-align: left !important; }
+  #MainContent .main-product-form .hulkapps_option > .omc-field-note { display: block !important; position: static !important; clear: both; float: none !important; width: 100% !important; max-width: 100% !important; margin: 4px 0 0 !important; padding: 0 !important; text-align: left !important; white-space: normal !important; }
+  #MainContent .main-product-form .omc-field-note .hulkapps_helptext { display: block; width: auto; margin: 0 !important; padding: 0 !important; text-align: left !important; line-height: 1.4; overflow-wrap: break-word; font-size: 13px !important; font-weight: 400 !important; }
+  #MainContent .main-product-form .omc-field-note:not(:has(a[href])) :is(u, .hulkapps_helptext) { text-decoration: none !important; }
+  #MainContent .main-product-form a.omc-options-guide-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-sizing: border-box;
+    min-height: 36px;
+    padding: 6px 16px !important;
+    border-radius: 100px !important;
+    border: 1px solid #939994 !important;
+    background: #fff !important;
+    color: #343a36 !important;
+    font: inherit;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    line-height: 1.2;
+    text-decoration: none !important;
+  }
+  #MainContent .main-product-form a.omc-options-guide-btn:hover { filter: brightness(.95); }
+  #MainContent .main-product-form a.omc-options-guide-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  #MainContent .main-product-form a.omc-options-guide-btn::after { content: none !important; display: none !important; }
+  #MainContent options-guide { scroll-margin-block-start: 8rem; }
+  #MainContent .og-section { scroll-margin-block-start: 8rem; }
+  #MainContent .main-product-form .hulkapps_option_set { container-type: inline-size; }
+  #MainContent .main-product-form .hulkapps_product_options_ul.estores-floating-menu {
+    width: var(--estores-menu-width, 100%) !important;
+    max-width: var(--estores-menu-width, 100%) !important;
+    box-sizing: border-box;
+  }
+  #MainContent .main-product-form .hulkapps_option:is(.dd_render,[data-omc-advanced]):not(.conditional):not([hidden]) {
+    display: grid; grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    align-items: center; gap: 3px 12px;
+  }
+  #MainContent .main-product-form :is(.dd_render,[data-omc-advanced]) > :is(.hulkapps_option_name,.hulkapps_option_value) {
+    width: 100% !important; min-width: 0; box-sizing: border-box; margin: 0 !important; padding: 0; text-align: start;
+  }
+  #MainContent .main-product-form .hulkapps_option > .hulkapps_option_name { display: block !important; }
+  #MainContent .main-product-form .dd_render:not([data-omc-child]):not([data-omc-advanced]) > .hulkapps_option_name {
+    text-wrap: balance;
+    padding-inline-start: 1.35em;
+    text-indent: -1.35em;
+  }
+  #MainContent .main-product-form .hulkapps_option_name :is(.hulkapps-tooltip, .hulkapps_helptext_div) { text-indent: 0; }
+  #MainContent .main-product-form .omc-field-note .hulkapps_helptext a {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    text-underline-offset: .15em;
+  }
+  #MainContent .main-product-form .hulkapps_option_name .omc-label-tail { white-space: nowrap; }
+  #MainContent .main-product-form .hulkapps_option_name .hulkapps-tooltip { display: inline-block; margin-inline: 3px 0 !important; vertical-align: middle; }
+  #MainContent .main-product-form .hulkapps_option .omc-field-note { grid-column: 1 / -1; margin: 3px 0 0 !important; font-size: 13px; color: #4d5550; }
+  #MainContent .main-product-form .hulkapps_option_name .hulkapps_helptext_div :is(a,.hulkapps_helptext) { font-size: 12px; font-weight: 450; line-height: 1.35; }
+  #MainContent .main-product-form .hulkapps_option[data-omc-advanced] { padding-block: 4px; }
+  #MainContent .main-product-form .hulkapps_option[data-omc-advanced] > .hulkapps_option_name,
+  #MainContent .main-product-form .hulkapps_option[data-omc-advanced] > .hulkapps_option_name :is(span, strong, b) {
+    font-weight: 500 !important;
+    color: #46504a;
+  }
+  #MainContent .main-product-form [data-omc-advanced] > .hulkapps_option_name { counter-increment: none; }
+  #MainContent .main-product-form [data-omc-advanced] > .hulkapps_option_name::before { content: none; }
+  #MainContent .main-product-form [data-omc-advanced] .switches-container { display: inline-grid !important; grid-template-columns: repeat(2, 1fr); align-items: center; position: relative; width: min(100%, 116px) !important; min-width: 0 !important; justify-self: start; padding: 3px !important; box-sizing: border-box; margin: 0 !important; background: #f0f1f0; border: 1px solid #d5d8d5; border-radius: 999px; }
+  #MainContent .main-product-form [data-omc-advanced] .switch-wrapper { display: none !important; }
+  #MainContent .main-product-form [data-omc-advanced] .switches-container label { display: grid !important; place-items: center; box-sizing: border-box; min-height: 32px; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0; border-radius: 999px; cursor: pointer; }
+  #MainContent .main-product-form [data-omc-advanced] .switches-container .switch_radio_div { color: #414844 !important; background: transparent !important; border: 0 !important; padding: 0 !important; line-height: 1.2 !important; font-size: 14px; font-weight: 500; }
+  #MainContent .main-product-form [data-omc-advanced] input:checked + label { background: #303833; }
+  #MainContent .main-product-form [data-omc-advanced] input:checked + label .switch_radio_div { color: white !important; }
+  #MainContent .main-product-form [data-omc-advanced] :is(input:focus-visible + label,label:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+  @container (max-width: 440px) {
+    #MainContent .main-product-form .hulkapps_option.dd_render:not(.conditional):not([hidden]) { grid-template-columns: minmax(0,1fr); row-gap: 5px; }
+    #MainContent .main-product-form .hulkapps_option[data-omc-child] > .hulkapps_option_value { padding-inline-start: 23px; }
+    #MainContent .main-product-form [data-omc-child] .hulkapps_product_options_ul.estores-floating-menu {
+      margin-inline-start: 23px !important;
+      width: calc(var(--estores-menu-width, 100%) - 23px) !important;
+    }
+    #MainContent .main-product-form .hulkapps_option[data-omc-advanced]:not(.conditional):not([hidden]) { grid-template-columns: fit-content(60%) minmax(0, 116px); }
+  }
+
+  #MainContent .main-product-form .hulkapps_option_name > .omc-inline-guide {
+    display: inline !important;
+    margin: 0 !important;
+    vertical-align: baseline;
+  }
+  #MainContent .main-product-form .omc-inline-guide :is(.hulkapps_helptext,.hulkapps_helptext_lib) {
+    display: inline !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #MainContent .main-product-form .omc-inline-guide a.omc-book-link {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    margin: -2px 0 -2px 3px !important;
+    width: 24px !important;
+    height: 24px;
+    box-sizing: border-box;
+    vertical-align: middle;
+    color: #49514d;
+    font-size: 0 !important;
+    line-height: 0;
+    border-radius: 3px;
+  }
+  #MainContent .main-product-form .omc-book-link::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M12 7v14M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13a1 1 0 0 0-1-1h-4a4 4 0 0 0-4 4 4 4 0 0 0-4-4H4a1 1 0 0 0-1 1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  #MainContent .main-product-form a.omc-book-link { position: relative; }
+  #MainContent .main-product-form a.omc-book-link::after {
+    content: attr(aria-label);
+    display: none;
+    position: absolute;
+    z-index: 4;
+    inset-block-end: 100%;
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: min(16rem, 50vw);
+    padding: 5px 9px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: #303833;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+  @media (hover: hover) {
+    #MainContent .main-product-form a.omc-book-link:hover::after { display: block; }
+  }
+  #MainContent .main-product-form a.omc-book-link:focus-visible::after { display: block; }
+  #MainContent .main-product-form .omc-book-link:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+</style>
+<script>
+(() => {
+  const form = document.querySelector('#MainContent .main-product-form');
+  if (!form) return;
+  function keepIconWithLabel(heading) {
+    const icon = heading?.querySelector(':scope > .hulkapps-tooltip');
+    if (!icon) return;
+    let text = icon.previousSibling;
+    while (text && (text.nodeType !== 3 || !text.textContent.trim())) text = text.previousSibling;
+    const word = text?.textContent.match(/\S+\s*$/);
+    if (!word) return;
+    const lastWord = text.splitText(word.index);
+    const group = document.createElement('span');
+    group.className = 'omc-label-tail';
+    lastWord.before(group);
+    group.append(lastWord, icon);
+  }
+  function update() {
+    const rows = [...form.querySelectorAll('.hulkapps_option[data-parent-id]')];
+    const byId = new Map(rows.map(row => [row.dataset.parentId, row]));
+    for (const row of rows) {
+      const name = row.querySelector('.hulkapps_option_name')?.getAttribute('aria-label') || '';
+      row.toggleAttribute('data-omc-advanced', /advanced options/i.test(name) && !!row.querySelector('.switches-container'));
+      const heading = row.querySelector('.hulkapps_option_name');
+      keepIconWithLabel(heading);
+      const note = heading?.querySelector(':scope > .hulkapps_helptext_div');
+      const caption = note?.textContent.trim();
+      const link = note?.querySelector('a[href]');
+      const isGuide = link && link.textContent.trim() === caption &&
+        /^(view details|(?:cylinder|caster) guide|.*selection guide)$/i.test(caption);
+      if (isGuide) {
+        const guideName = /^view details$/i.test(caption) ? name + ' guide' : caption;
+        link.setAttribute('aria-label', guideName);
+        link.title = '';
+        link.classList.add('omc-book-link');
+        note.classList.add('omc-inline-guide');
+      } else if (caption) {
+        note.classList.add('omc-field-note');
+        if (!note.id) note.id = 'omc-note-' + row.dataset.parentId;
+        row.append(note);
+        const field = row.querySelector('select, .hulkapps_product_options_ul > li.init, input:not([type="hidden"])');
+        if (field) field.setAttribute('aria-describedby', [...new Set([...(field.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean), note.id])].join(' '));
+      }
+      const rules = [...row.classList].filter(c => /^conditional_logic_\d+_show$/.test(c));
+      const parents = new Set();
+      for (const rule of rules) {
+        const node = form.querySelector('#' + rule.slice(0, -5));
+        for (const field of node?.querySelectorAll('[data-field-num]') || []) parents.add(byId.get(field.dataset.fieldNum));
+      }
+      const parent = parents.size === 1 && [...parents][0];
+      const label = parent && parent.querySelector('.hulkapps_option_name')?.getAttribute('aria-label');
+      row.toggleAttribute('data-omc-child', !!(parent && parent.querySelector('select') && /fabric|upholstery|arm group|arm category/i.test(label) && row.classList.contains('ci_render')));
+    }
+  }
+
+  update();
+  form.addEventListener('change', update);
+  new MutationObserver(update).observe(form, { childList: true, subtree: true });
+})();
+</script>
+{% endif %}
