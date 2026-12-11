@@ -797,15 +797,28 @@
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target && e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (!a.classList.contains('optionLibraryLink') && !/options-library/i.test(href)) return;
+    var library = /\/pages\/(?:[\w-]+-)?options-library\/?$/i.test(a.pathname);
+    var pickerLink = a.matches('.optionLibraryLink, .omc-options-guide-btn');
+    var chart = /\/OM_Seating_(Cylinder|Caster)_Comparison_Chart\.png$/i.exec(a.pathname);
+    if (!library && !pickerLink && !(chart && a.closest('.hulkapps_option'))) return;
     var guide = document.querySelector('options-guide');
-    if (!guide || guide.hidden || !guide.summary || !guide.goTo) return;
-    var hash = (/#([^#]+)$/.exec(href) || [])[1] || (a.getAttribute('optionId') || '');
-    var m = /^fab_std_(l?g\d+)$/i.exec(hash);
-    var tab = m || /^fab_/i.test(hash) ? 'fabric' : /^arms/i.test(hash) ? 'arms' : null;
-    var done = m && guide.openGrade ? guide.openGrade(m[1].toUpperCase(), a, pickerFabric(a)) : false;
-    if (!done) done = guide.goTo(tab || guide.s.tab, m ? m[1].toUpperCase() : null);
+    if (!guide || guide.closest('[hidden]') || !guide.summary || !guide.goTo) return;
+
+    // Read the destination on click so links keep their original fallback and new-tab behavior.
+    var hash = (a.hash.slice(1) || a.getAttribute('optionId') || '').toLowerCase();
+    var m = /^fab_std_(l?g\d+(?:_[a-z0-9]+)?)$/i.exec(hash);
+    var tab;
+    if (chart) tab = chart[1].toLowerCase() === 'cylinder' ? 'cylinders' : 'casters';
+    else if (/^(fab_|fabric$)/.test(hash)) tab = 'fabric';
+    else if (/^arms/.test(hash)) tab = 'arms';
+    else if (/^cas/.test(hash)) tab = 'casters';
+    else if (/^cyl/.test(hash)) tab = 'cylinders';
+    else if (/^mech/.test(hash)) tab = 'mech';
+    else if (hash === 'overview' || !hash || (pickerLink && a.hash === '#' + guide.closest('.og-section')?.id)) {
+      tab = library && /all-options-library\/?$/i.test(a.pathname) && a.closest('.accordion-details__content') ? 'fabric' : guide.s.tab;
+    } else return;
+
+    var done = m && guide.openGrade ? guide.openGrade(m[1].toUpperCase(), a, pickerFabric(a)) : guide.goTo(tab);
     if (done) {
       if (guide.track) guide.track('options_guide_picker_link', { guide_tab: tab || guide.s.tab, link_target: hash || '' });
       e.preventDefault();
